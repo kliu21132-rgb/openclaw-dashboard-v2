@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商服运营 Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: 250px; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 2rem; position: fixed; height: 100vh; }
+    .logo h1 { font-size: 1.5rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav-links { list-style: none; }
+    .nav-links li { margin-bottom: 0.5rem; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; padding: 0.75rem 1rem; display: block; border-radius: 6px; transition: all 0.3s; }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); color: white; }
+    .content { margin-left: 250px; padding: 2rem; width: calc(100% - 250px); }
+    .card { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card h2 { margin-bottom: 1rem; color: #1a1a2e; }
+    .btn { background: #4f46e5; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-size: 1rem; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #4338ca; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    tr:hover { background: #f9fafb; }
+    .status-badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; }
+    .status-success { background: #d1fae5; color: #065f46; }
+    .status-warning { background: #fef3c7; color: #92400e; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar">
+      <div class="logo"><h1>🏨 商服运营</h1></div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home'); return false;">📊 首页</a></li>
+        <li><a href="#" onclick="showPage('price'); return false;">💰 价格监控</a></li>
+        <li><a href="#" onclick="showPage('reports'); return false;">📁 报告归档</a></li>
+        <li><a href="#" onclick="showPage('sop'); return false;">📖 SOP 文档</a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <!-- 首页 -->
+      <div id="home" class="page active">
+        <h1 style="margin-bottom: 2rem;">📊 商服运营 Dashboard</h1>
+        <div class="grid">
+          <div class="card">
+            <h2>💰 价格监控</h2>
+            <p>实时监控东京万豪酒店在携程、Agoda、飞猪等平台的价格变化。</p>
+            <div style="margin-top: 1rem;"><span class="status-badge status-success">运行中</span></div>
+            <a href="#" onclick="showPage('price'); return false;" class="btn" style="margin-top: 1rem;">查看详情 →</a>
+          </div>
+          <div class="card">
+            <h2>📁 报告归档</h2>
+            <p>查看历史价格报告、竞品分析、服务规则等各类文档。</p>
+            <div style="margin-top: 1rem;"><span class="status-badge status-success">12 份报告</span></div>
+            <a href="#" onclick="showPage('reports'); return false;" class="btn" style="margin-top: 1rem;">浏览报告 →</a>
+          </div>
+          <div class="card">
+            <h2>📖 SOP 文档</h2>
+            <p>标准操作流程文档，包括国际酒店商家服务规范等。</p>
+            <div style="margin-top: 1rem;"><span class="status-badge status-success">3 个文档</span></div>
+            <a href="#" onclick="showPage('sop'); return false;" class="btn" style="margin-top: 1rem;">查看文档 →</a>
+          </div>
+          <div class="card">
+            <h2>📈 数据收集</h2>
+            <p>原始数据收集和整理，支持后续分析。</p>
+            <div style="margin-top: 1rem;"><span class="status-badge status-warning">待更新</span></div>
+            <button class="btn" style="margin-top: 1rem;">coming soon</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2>🔔 最近动态</h2>
+          <ul style="list-style: none; margin-top: 1rem;">
+            <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">
+              <span style="color: #6b7280; font-size: 0.875rem;">2026-04-20 16:12</span>
+              <span style="margin-left: 1rem;">🏨 东京万豪酒店价格监控报告已生成</span>
+            </li>
+            <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">
+              <span style="color: #6b7280; font-size: 0.875rem;">2026-04-17 09:10</span>
+              <span style="margin-left: 1rem;">🏨 东京万豪酒店价格监控报告已生成</span>
+            </li>
+            <li style="padding: 0.75rem 0;">
+              <span style="color: #6b7280; font-size: 0.875rem;">2026-04-16 10:41</span>
+              <span style="margin-left: 1rem;">🏨 东京万豪酒店价格监控报告已生成</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 价格监控 -->
+      <div id="price" class="page">
+        <h1 style="margin-bottom: 2rem;">💰 价格监控</h1>
+        <div class="card">
+          <h2>🏨 监控酒店：东京万豪酒店</h2>
+          <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div><div style="color: #6b7280; font-size: 0.875rem;">最后更新</div><div style="font-size: 1.25rem; font-weight: 600;">2026-04-20</div></div>
+            <div><div style="color: #6b7280; font-size: 0.875rem;">监控状态</div><span class="status-badge status-warning">模板已生成，待数据填充</span></div>
+            <div><div style="color: #6b7280; font-size: 0.875rem;">监控平台</div><div style="font-size: 1.25rem; font-weight: 600;">3 个</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>📊 平台状态</h2>
+          <table>
+            <thead><tr><th>平台</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>携程</td><td><span class="status-badge status-warning">待抓取</span></td><td><button class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">配置 URL</button></td></tr>
+              <tr><td>Agoda</td><td><span class="status-badge status-warning">待抓取</span></td><td><button class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">配置 URL</button></td></tr>
+              <tr><td>飞猪</td><td><span class="status-badge status-warning">待抓取</span></td><td><button class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">配置 URL</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>📅 监控日期范围</h2>
+          <table>
+            <thead><tr><th>代号</th><th>入住日期</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>T+1</td><td>2026-04-21</td><td>明天入住</td></tr>
+              <tr><td>T+3</td><td>2026-04-23</td><td>3 天后入住</td></tr>
+              <tr><td>T+7</td><td>2026-04-27</td><td>7 天后入住</td></tr>
+              <tr><td>T+14</td><td>2026-05-04</td><td>14 天后入住</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 报告归档 -->
+      <div id="reports" class="page">
+        <h1 style="margin-bottom: 2rem;">📁 报告归档</h1>
+        <div class="card">
+          <h2>所有报告</h2>
+          <table>
+            <thead><tr><th>报告名称</th><th>日期</th><th>类型</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>东京万豪酒店价格报告_2026-04-20</td><td>2026-04-20</td><td>价格监控</td><td><span class="status-badge status-warning">待填充</span></td></tr>
+              <tr><td>东京万豪酒店价格报告_2026-04-17</td><td>2026-04-17</td><td>价格监控</td><td><span class="status-badge status-success">已完成</span></td></tr>
+              <tr><td>东京万豪酒店价格报告_2026-04-16</td><td>2026-04-16</td><td>价格监控</td><td><span class="status-badge status-success">已完成</span></td></tr>
+              <tr><td>东京万豪酒店价格报告_2026-04-15</td><td>2026-04-15</td><td>价格监控</td><td><span class="status-badge status-success">已完成</span></td></tr>
+              <tr><td>东京万豪酒店价格报告_2026-04-13</td><td>2026-04-13</td><td>价格监控</td><td><span class="status-badge status-success">已完成</span></td></tr>
+              <tr><td>东京万豪酒店价格报告_2026-04-10</td><td>2026-04-10</td><td>价格监控</td><td><span class="status-badge status-success">已完成</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SOP 文档 -->
+      <div id="sop" class="page">
+        <h1 style="margin-bottom: 2rem;">📖 SOP 文档</h1>
+        <div class="card">
+          <h2>标准操作流程文档</h2>
+          <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">
+              <h3 style="margin-bottom: 0.5rem;">国际酒店商家服务规范标准</h3>
+              <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.75rem;">最后更新：2026-03-23</p>
+              <p style="margin-bottom: 1rem;">国际酒店商家服务规范标准文档，包含服务要求、质量标准等。</p>
+              <button class="btn" style="padding: 0.5rem 1rem;">查看文档 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
